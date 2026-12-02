@@ -11,7 +11,7 @@ from .retrieval_service import retrieve_relevant_chunks
 load_dotenv()
 
 API_KEY = os.getenv("GEMINI_API_KEY")
-MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite").strip()
+MODEL = os.getenv("GEMINI_MODEL", "gemini-3.8-flash").strip()
 
 
 def generate_itinerary(travel_request, weather_data=None):
@@ -73,7 +73,7 @@ def generate_itinerary(travel_request, weather_data=None):
     2. Deeply utilize the retrieved destination knowledge to include genuine local attractions, activities, and route advice.
     3. Group nearby attractions logically to minimize travel time between spots.
     4. Adapt the itinerary to the destination weather conditions (e.g., plan scenic outdoor walks on clear days, indoor/museum visits or relaxing drives during rain).
-    5. Keep activities realistic within the specified duration and budget.
+    5. Keep activities realistic within the specified duration and budget, and provide a realistic total `estimated_cost` in INR for all travelers combined.
     6. Return the response strictly adhering to the JSON schema.
     """
 
@@ -82,6 +82,9 @@ def generate_itinerary(travel_request, weather_data=None):
         "properties": {
             "trip_title": {
                 "type": "STRING"
+            },
+            "estimated_cost": {
+                "type": "INTEGER"
             },
             "days": {
                 "type": "ARRAY",
@@ -99,7 +102,7 @@ def generate_itinerary(travel_request, weather_data=None):
                 }
             }
         },
-        "required": ["trip_title", "days"]
+        "required": ["trip_title", "estimated_cost", "days"]
     }
 
     try:

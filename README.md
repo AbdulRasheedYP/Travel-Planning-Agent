@@ -111,7 +111,7 @@ The system is built to gracefully handle external API failures, missing data, an
 | **Backend** | Python 3.10+, Django 5+ | RESTful API orchestration backend |
 | **API Framework** | Django REST Framework (DRF) | JSON API endpoints with CORS support |
 | **Database & Vector** | PostgreSQL + `pgvector` | Relational storage & Cosine similarity vector search |
-| **LLM & Embeddings** | Google Gemini (`gemini-2.5-flash`) | Context-augmented synthesis & vector embeddings |
+| **LLM & Embeddings** | Google Gemini (`gemini-3.8-flash`) | Context-augmented synthesis & vector embeddings |
 | **External APIs** | Open-Meteo API | Free geocoding and live meteorological data |
 
 ---
@@ -196,7 +196,7 @@ CREATE EXTENSION IF NOT EXISTS vector;
    Create a `.env` file in the `backend/` directory:
    ```env
    GEMINI_API_KEY=your_google_gemini_api_key_here
-   GEMINI_MODEL=gemini-2.5-flash
+   GEMINI_MODEL=gemini-3.8-flash
    DB_PASSWORD=your_postgres_password
    ```
 

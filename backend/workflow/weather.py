@@ -7,25 +7,25 @@ def get_weather(destination):
 
     geo_url = "https://geocoding-api.open-meteo.com/v1/search"
 
-    geo_params = {
-        "name": destination,
-        "count": 1,
-        "language": "en",
-        "countryCode": "IN"
-    }
-
     try:
-        geo_response = requests.get(
-            geo_url,
-            params=geo_params,
-            timeout=10
-        )
-
-        geo_response.raise_for_status()
-
-        geo_data = geo_response.json()
-
-        locations = geo_data.get("results")
+        locations = None
+        for extra_params in [{"countryCode": "IN"}, {}]:
+            geo_params = {
+                "name": destination,
+                "count": 1,
+                "language": "en",
+                **extra_params,
+            }
+            geo_response = requests.get(
+                geo_url,
+                params=geo_params,
+                timeout=10
+            )
+            geo_response.raise_for_status()
+            geo_data = geo_response.json()
+            locations = geo_data.get("results")
+            if locations:
+                break
 
         if not locations:
             return {

@@ -245,6 +245,22 @@ function App() {
                   onChange={handleChange}
                   className={inputStyle}
                 />
+
+                <div className="mt-2 flex flex-wrap items-center gap-2 text-xs text-gray-500">
+                  <span>RAG-curated guides:</span>
+                  {["Munnar", "Wayanad"].map((place) => (
+                    <button
+                      key={place}
+                      type="button"
+                      onClick={() =>
+                        setForm((prev) => ({ ...prev, destination: place }))
+                      }
+                      className="rounded-full border border-blue-200 bg-blue-50 px-2.5 py-0.5 font-medium text-blue-700 transition hover:bg-blue-100"
+                    >
+                      {place}
+                    </button>
+                  ))}
+                </div>
               </div>
 
               <div>
@@ -334,21 +350,72 @@ function App() {
 
           <div className="mx-auto max-w-6xl">
 
-            <div className="mb-10">
+            <div className="mb-10 flex flex-col justify-between gap-6 md:flex-row md:items-end">
 
-              <p className="text-sm font-semibold uppercase tracking-widest text-blue-600">
-                Your Travel Itinerary
-              </p>
+              <div>
+                <p className="text-sm font-semibold uppercase tracking-widest text-blue-600">
+                  Your Travel Itinerary
+                </p>
 
-              <h2 className="mt-3 text-3xl font-bold">
-                {result.itinerary.trip_title}
-              </h2>
+                <h2 className="mt-3 text-3xl font-bold">
+                  {result.itinerary.trip_title}
+                </h2>
 
-              <p className="mt-3 text-gray-500">
-                Your personalized day-wise travel schedule.
-              </p>
+                <p className="mt-3 text-gray-500">
+                  Your personalized day-wise travel schedule.
+                </p>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-3">
+                {result.itinerary.estimated_cost && (
+                  <div
+                    className={`rounded-lg border px-4 py-2 text-sm font-semibold ${
+                      result.budget_summary?.valid === false
+                        ? "border-amber-200 bg-amber-50 text-amber-800"
+                        : "border-emerald-200 bg-emerald-50 text-emerald-800"
+                    }`}
+                  >
+                    Est. Cost: ₹{Number(result.itinerary.estimated_cost).toLocaleString("en-IN")}
+                    {result.budget_summary?.valid && (
+                      <span className="ml-2 text-xs font-normal">
+                        (Within Budget)
+                      </span>
+                    )}
+                  </div>
+                )}
+
+                <button
+                  type="button"
+                  onClick={() => window.print()}
+                  className="rounded-lg border border-gray-200 bg-white px-4 py-2 text-sm font-semibold text-gray-700 transition hover:bg-gray-50 print:hidden"
+                >
+                  Print / Save PDF
+                </button>
+              </div>
 
             </div>
+
+            {/* Agent Workflow Steps */}
+            {result.plan?.length > 0 && (
+              <div className="mb-8 rounded-xl border border-blue-100 bg-blue-50/50 p-5">
+                <p className="text-xs font-bold uppercase tracking-wider text-blue-700">
+                  Agent Workflow Executed
+                </p>
+                <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                  {result.plan.map((item) => (
+                    <div
+                      key={item.step}
+                      className="flex items-start gap-2.5 rounded-lg bg-white px-3.5 py-2.5 text-xs text-gray-700 shadow-xs"
+                    >
+                      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-blue-600 text-[10px] font-bold text-white">
+                        ✓
+                      </span>
+                      <span>{item.task}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
 
             {/* Day Cards */}
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
